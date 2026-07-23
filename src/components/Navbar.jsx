@@ -131,7 +131,7 @@ export default function Navbar() {
              <span className={`text-xl font-black uppercase tracking-tighter ${
                 theme === 'light' ? 'text-black' : 'text-white'
               }`}>
-                Veltrix
+                Rapun Build
               </span>
           </Link>
 
@@ -192,7 +192,7 @@ export default function Navbar() {
               <div className="flex items-center justify-between px-8 pt-12 pb-8 border-b border-white/5">
                 <div>
                   <div className="font-serif italic text-xs tracking-[0.2em] text-[#ADFF2F] mb-1">Navigation</div>
-                  <div className="text-white font-black text-2xl tracking-tighter">VELTRIX</div>
+                  <div className="text-white font-black text-2xl tracking-tighter">Rapun Build</div>
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
@@ -238,10 +238,10 @@ export default function Navbar() {
               >
                 <div className="font-serif italic text-xs text-[#ADFF2F]/60 tracking-[0.1em]">Institutional Support</div>
                 <a
-                  href="mailto:hello@veltrix.com"
+                  href="mailto:hello@rapunbuild.com"
                   className="text-white/60 hover:text-white transition-colors font-bold text-lg block tracking-tight"
                 >
-                  hello@veltrix.com
+                  hello@rapunbuild.com
                 </a>
               </motion.div>
             </motion.div>

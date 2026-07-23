@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Magnetic from './Magnetic'
 
-export default function CTAButton({ onClick, text = "Enter Veltrix" }) {
+export default function CTAButton({ onClick, text = "Enter Rapun Build" }) {
   return (
     <Magnetic strength={40}>
       <motion.button

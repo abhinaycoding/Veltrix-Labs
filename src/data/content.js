@@ -1,6 +1,6 @@
 export const siteContent = {
   hero: {
-    headline: "VELTRIX",
+    headline: "Rapun Build",
     subheadline: "STRATEGIC ENGINEERING FOR THE MODERN WEB.",
     ctaText: "GET IN TOUCH"
   },
@@ -13,7 +13,7 @@ export const siteContent = {
     title: "Our Philosophy",
     items: [
       {
-        question: "What is Veltrix?",
+        question: "What is Rapun Build?",
         answer: "We are a <span class='text-[#ADFF2F]'>boutique engineering</span> studio. We focus on building robust, scalable infrastructure that helps businesses grow sustainably and reach their full potential."
       },
       {
@@ -63,14 +63,14 @@ export const siteContent = {
     ]
   },
   manifesto: {
-    title: "The Veltrix Way",
+    title: "The Rapun Build Way",
     statements: [
       "QUALITY OVER QUANTITY.",
       "TRANSPARENCY IN EXECUTION.",
       "USER-CENTRIC BY DESIGN.",
       "MEASURABLE IMPACT."
     ],
-    paragraph: "Veltrix Labs operates at the intersection of high-end engineering and strategic brand design. Our mission is to equip visionary founders with the tools they need to evolve their industries."
+    paragraph: "Rapun Build operates at the intersection of high-end engineering and strategic brand design. Our mission is to equip visionary founders with the tools they need to evolve their industries."
   },
   innovation: {
     title: "The Edge",
@@ -98,24 +98,24 @@ export const siteContent = {
     }
   ],
   footer: {
-    brand: "VELTRIX",
+    brand: "Rapun Build",
     location: {
       address1: "Innovations Hub",
       address2: "Tech Sector, International District",
-      email: "hello@veltrix.com"
+      email: "hello@rapunbuild.com"
     },
     links: ['SERVICES', 'PHILOSOPHY', 'CASE STUDIES', 'WORK WITH US']
   },
   testimonials: {
     title: "Partner Outcomes",
     headline: "Partners in \n<span class='text-[#ADFF2F] italic'>Success.</span>",
-    description: "Real stories from founders and product teams scaling with Veltrix Labs.",
+    description: "Real stories from founders and product teams scaling with Rapun Build.",
     items: [
       {
         id: 1,
         name: "Arjun Mehta",
         role: "Founder, Fintech Synergy (Mumbai)",
-        content: "Veltrix didn't just build our platform; they engineered a competitive moat. Our transaction velocity increased by 40%.",
+        content: "Rapun Build didn't just build our platform; they engineered a competitive moat. Our transaction velocity increased by 40%.",
         avatar: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200"
       },
       {
@@ -143,14 +143,14 @@ export const siteContent = {
         id: 5,
         name: "Rohan Deshmukh",
         role: "MD, AutoTech (Pune)",
-        content: "Modern tech stack and reliable delivery. Veltrix helped us digitize our entire supply chain seamlessly.",
+        content: "Modern tech stack and reliable delivery. Rapun Build helped us digitize our entire supply chain seamlessly.",
         avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=60"
       },
       {
         id: 6,
         name: "Sneha Reddy",
         role: "CTO, BioPulse (Hyderabad)",
-        content: "The neural backends Veltrix built handle our data-intensive research with incredible speed and accuracy.",
+        content: "The neural backends Rapun Build built handle our data-intensive research with incredible speed and accuracy.",
         avatar: "https://images.unsplash.com/photo-1701615004837-40d8573b6652?q=80&w=200"
       },
       {
@@ -164,7 +164,7 @@ export const siteContent = {
         id: 8,
         name: "Ishani Bose",
         role: "Creative Director, StudioB (Kolkata)",
-        content: "Aesthetic engineering at its best. Veltrix created a digital presence that perfectly reflects our brand values.",
+        content: "Aesthetic engineering at its best. Rapun Build created a digital presence that perfectly reflects our brand values.",
         avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200"
       },
       {

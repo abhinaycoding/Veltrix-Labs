@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
-export default function AnimatedHeading({ text = "VELTRIX", align = "center" }) {
+export default function AnimatedHeading({ text = "RAPUN BUILD", align = "center" }) {
   const containerRef = useRef(null)
   
   // Mouse position for subtle 3D Depth
@@ -27,7 +27,13 @@ export default function AnimatedHeading({ text = "VELTRIX", align = "center" }) 
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [mouseX, mouseY])
 
-  const characters = text.split('')
+  const words = text.split(' ')
+  let charIndex = 0
+  const mappedWords = words.map(word => {
+    const chars = word.split('').map(char => ({ char, index: charIndex++ }))
+    charIndex++ // Account for space delay
+    return chars
+  })
 
   const alignmentClasses = align === "left" ? "justify-start" : "justify-center text-center"
   const containerAlignment = align === "left" ? "items-start justify-start" : "items-center justify-center"
@@ -39,31 +45,32 @@ export default function AnimatedHeading({ text = "VELTRIX", align = "center" }) 
       style={{ rotateX, rotateY }}
     >
       <h1 className={`relative flex flex-wrap items-center gap-[0.02em] font-heading font-black text-[clamp(2.5rem,8vw,6.5rem)] tracking-tighter leading-[0.9] uppercase select-none ${alignmentClasses}`}>
-        {characters.map((char, i) => (
-          <div key={i} className="relative overflow-hidden inline-block py-4 -my-4">
-            <motion.span
-              initial={{ 
-                y: "110%",
-                opacity: 0,
-                rotateX: 45
-              }}
-              animate={{ 
-                y: 0,
-                opacity: 1,
-                rotateX: 0
-              }}
-              transition={{
-                duration: 1.8,
-                delay: i * 0.04,
-                ease: [0.16, 1, 0.3, 1]
-              }}
-              className="inline-block bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/40 will-change-transform"
-              style={{ 
-                width: char === ' ' ? '0.3em' : 'auto',
-              }}
-            >
-              {char}
-            </motion.span>
+        {mappedWords.map((wordChars, wordIndex) => (
+          <div key={wordIndex} className="flex whitespace-nowrap mr-[0.3em] last:mr-0">
+            {wordChars.map(({char, index}) => (
+              <div key={index} className="relative overflow-hidden inline-block py-4 -my-4">
+                <motion.span
+                  initial={{ 
+                    y: "110%",
+                    opacity: 0,
+                    rotateX: 45
+                  }}
+                  animate={{ 
+                    y: 0,
+                    opacity: 1,
+                    rotateX: 0
+                  }}
+                  transition={{
+                    duration: 1.8,
+                    delay: index * 0.04,
+                    ease: [0.16, 1, 0.3, 1]
+                  }}
+                  className="inline-block bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/40 will-change-transform"
+                >
+                  {char}
+                </motion.span>
+              </div>
+            ))}
           </div>
         ))}
       </h1>

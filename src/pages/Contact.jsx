@@ -211,7 +211,7 @@ const Contact = () => {
                                     </button>
                                     
                                     {status === 'error' && (
-                                        <p className="text-red-500 text-[10px] font-black uppercase tracking-widest text-center">Transmission Error. Please retry or contact hello@veltrix.com directly.</p>
+                                        <p className="text-red-500 text-[10px] font-black uppercase tracking-widest text-center">Transmission Error. Please retry or contact hello@rapunbuild.com directly.</p>
                                     )}
                                 </form>
                             </div>
@@ -233,7 +233,7 @@ const Contact = () => {
                                     
                                     <BentoCard 
                                         title="Direct Contact" 
-                                        content="veltrixlabs.io@gmail.com" 
+                                        content="rapunbuildlabs.io@gmail.com" 
                                         icon={Mail} 
                                         delay={0.3} 
                                     />

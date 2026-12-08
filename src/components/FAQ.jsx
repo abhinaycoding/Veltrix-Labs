@@ -60,24 +60,24 @@ const FAQ = () => {
 
   const faqs = [
     {
-      q: 'How long does a typical project take?',
-      a: 'Focused marketing sites and landing pages usually ship in 1–2 weeks. Full web applications range from 3–6 weeks depending on scope.',
+      q: 'How long does a Shopify or web build take?',
+      a: 'Custom Shopify storefronts typically launch in 7–14 business days. Larger headless builds and web applications range from 3–6 weeks.',
     },
     {
-      q: 'Do we own the code and design files?',
-      a: 'Yes. Once wrapped up, you receive 100% ownership of the repository, design files, and deployed assets — no lock-in.',
+      q: 'Do we own the store, code, and design files?',
+      a: 'Yes. Once wrapped up, you receive 100% ownership of your Shopify theme, repository, design files, and deployed assets — no lock-in.',
     },
     {
-      q: 'How do you handle hosting and ongoing support?',
-      a: 'We deploy to your own cloud account (Vercel, Cloudflare, or AWS) and offer optional monthly retainers for new features and updates.',
+      q: 'How do you handle launch and ongoing support?',
+      a: 'We deploy directly to your Shopify store or cloud account and offer optional monthly retainers for new sections, features, and optimization.',
     },
     {
-      q: 'Can our team update copy and content ourselves?',
-      a: 'Yes. We can connect a lightweight CMS or structured markdown/JSON workflow so non-developers can make edits easily.',
+      q: 'Can our team update products and pages ourselves?',
+      a: 'Yes. Every Shopify theme and web build is structured with clean editable sections so your team can update content without a developer.',
     },
     {
       q: 'What does your technical SEO setup include?',
-      a: 'Clean semantic markup, fast Core Web Vitals, Open Graph metadata, sitemaps, and accessible structure out of the box.',
+      a: 'Clean semantic markup, fast Core Web Vitals, Open Graph metadata, structured product schema, and accessible navigation out of the box.',
     },
   ]
 

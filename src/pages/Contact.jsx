@@ -1,10 +1,21 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import Footer from '../components/Footer'
 
 const Contact = () => {
   const [status, setStatus] = useState('idle')
+
+  useEffect(() => {
+    document.title = 'Contact | Rapun Build — Start Your Shopify or Web Project'
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Contact Rapun Build in Nagpur to scope your custom Shopify website, cloud deployment, or workflow automation project.'
+      )
+    }
+  }, [])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -16,10 +27,13 @@ const Contact = () => {
         name: form.name.value,
         email: form.email.value,
         message: form.message.value,
+        _replyto: form.email.value,
+        _subject: `New Project Inquiry from ${form.name.value}`,
+        _template: 'table',
         _captcha: 'false',
       }
 
-      const response = await fetch(form.action, {
+      const response = await fetch('https://formsubmit.co/ajax/abhinaycoding@gmail.com', {
         method: 'POST',
         body: JSON.stringify(data),
         headers: {
@@ -28,7 +42,8 @@ const Contact = () => {
         },
       })
 
-      if (response.ok) {
+      const result = await response.json().catch(() => ({}))
+      if (response.ok && (result.success === 'true' || result.success === true || !result.error)) {
         setStatus('success')
         form.reset()
       } else {
@@ -64,7 +79,7 @@ const Contact = () => {
                 Message received.
               </h2>
               <p className="text-[#5A5B60] text-sm mb-8 leading-relaxed">
-                Thank you for reaching out. Our studio team will reply shortly.
+                Thank you for reaching out. Our team will reply shortly.
               </p>
               <button
                 onClick={() => setStatus('idle')}
@@ -82,7 +97,7 @@ const Contact = () => {
           {/* Left Editorial Intro */}
           <div className="lg:col-span-5">
             <span className="inline-flex items-center text-[11px] font-medium text-[#5A5B60] border-l border-[#111113]/50 pl-2.5 mb-5">
-              Contact Studio
+              Contact Us
             </span>
             <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.035em] leading-[1.06] text-[#111113] mb-5">
               Let&apos;s start <span className="text-[#7A7B80]">from zero.</span>
@@ -97,17 +112,17 @@ const Contact = () => {
                   Direct Email
                 </div>
                 <a
-                  href="mailto:rapunbuildlabs.io@gmail.com"
+                  href="mailto:abhinaycoding@gmail.com"
                   className="text-base font-medium text-[#111113] hover:text-[#C26324] transition-colors"
                 >
-                  rapunbuildlabs.io@gmail.com
+                  abhinaycoding@gmail.com
                 </a>
               </div>
               <div>
                 <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#7A7B80] mb-1">
-                  Location
+                  Origin
                 </div>
-                <div className="text-sm text-[#111113]">Remote / Global Studio</div>
+                <div className="text-sm text-[#111113]">Nagpur, India • Worldwide</div>
               </div>
             </div>
           </div>
@@ -115,7 +130,7 @@ const Contact = () => {
           {/* Right Clean Studio Form */}
           <div className="lg:col-span-7 bg-white rounded-[2rem] p-8 sm:p-12 border border-black/[0.06] shadow-[0_24px_60px_rgba(17,17,19,0.06)]">
             <form
-              action="https://formspree.io/f/xlgpeplq"
+              action="https://formsubmit.co/abhinaycoding@gmail.com"
               method="POST"
               onSubmit={handleSubmit}
               className="space-y-8"
@@ -175,7 +190,7 @@ const Contact = () => {
 
                 {status === 'error' && (
                   <p className="text-red-600 text-xs">
-                    Error sending message. Please email directly.
+                    Error sending message. Please email abhinaycoding@gmail.com directly.
                   </p>
                 )}
               </div>

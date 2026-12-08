@@ -1,6 +1,6 @@
 import { MarqueeLogoScroller } from '@/components/ui/marquee-logo-scroller'
 import functionalHealingsLogo from '@/assets/clients/functional-healings.png'
-import youthForceLogo from '@/assets/clients/youth-force.png'
+import youthForceLogo from '@/assets/clients/youth-force.svg'
 import iraWearLogo from '@/assets/clients/ira-wear.png'
 import cr8StudiosLogo from '@/assets/clients/cr8-studios.png'
 
@@ -8,22 +8,22 @@ const partnerLogos = [
   {
     src: functionalHealingsLogo,
     alt: 'Functional Healings',
-    gradient: { from: '#E0F2FE', via: '#BAE6FD', to: '#7DD3FC' },
+    gradient: { from: '#EFF8FF', via: '#E0F2FE', to: '#BAE6FD' },
   },
   {
     src: youthForceLogo,
     alt: 'Youth Force Security',
-    gradient: { from: '#DBEAFE', via: '#DCFCE7', to: '#BBF7D0' },
+    gradient: { from: '#EFF6FF', via: '#ECFDF5', to: '#D1FAE5' },
   },
   {
     src: iraWearLogo,
     alt: 'IRA Wear',
-    gradient: { from: '#8B5CF6', via: '#EC4899', to: '#F97316' },
+    gradient: { from: '#6D28D9', via: '#DB2777', to: '#F97316' },
   },
   {
     src: cr8StudiosLogo,
     alt: 'CR8 Studios',
-    gradient: { from: '#E4FF7A', via: '#B9FF00', to: '#84CC16' },
+    gradient: { from: '#C8FF29', via: '#B9FF00', to: '#A3E635' },
   },
 ]
 

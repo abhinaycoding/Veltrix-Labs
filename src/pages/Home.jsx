@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import Hero from '../components/Hero'
 import Vision from '../components/Vision'
 import ProductShowcase from '../components/ProductShowcase'
@@ -8,6 +8,17 @@ import FAQ from '../components/FAQ'
 
 export default function Home() {
   const visionRef = useRef(null)
+
+  useEffect(() => {
+    document.title = 'Rapun Build | Shopify Website Design, Cloud & Web Agency'
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Rapun Build crafts high-converting Shopify websites, custom web apps, cloud infrastructure, and workflow automation from Nagpur for brands worldwide.'
+      )
+    }
+  }, [])
 
   const scrollToVision = () => {
     visionRef.current?.scrollIntoView({ behavior: 'smooth' })

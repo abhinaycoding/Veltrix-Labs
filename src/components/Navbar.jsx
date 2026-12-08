@@ -162,15 +162,7 @@ export default function Navbar() {
             onClick={(e) => handleNavClick(e, navLinks[0])}
             className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
           >
-            <span
-              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
-                isDarkSection
-                  ? 'bg-white text-[#111113]'
-                  : 'bg-[#111113] text-white'
-              }`}
-            >
-              <BrandLogo className="w-4 h-4" />
-            </span>
+            <BrandLogo className="w-8 h-8 shrink-0" />
             <span className="text-base sm:text-lg font-bold tracking-tight">
               Rapun Build
             </span>
@@ -219,7 +211,7 @@ export default function Navbar() {
                   isDarkSection ? 'text-white/40' : 'text-[#7A7B80]'
                 }`}
               >
-                Studio
+                Agency
               </span>
               <span
                 className={`text-[10px] font-semibold tracking-[0.06em] ${
@@ -322,13 +314,13 @@ export default function Navbar() {
 
               <div className="px-8 py-8 border-t border-white/10 space-y-2 bg-black/40">
                 <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D07332]">
-                  Studio Inquiries
+                  Project Inquiries
                 </div>
                 <a
-                  href="mailto:hello@rapunbuild.com"
+                  href="mailto:abhinaycoding@gmail.com"
                   className="text-white/75 hover:text-white transition-colors font-medium text-base block tracking-tight"
                 >
-                  hello@rapunbuild.com
+                  abhinaycoding@gmail.com
                 </a>
               </div>
             </motion.div>

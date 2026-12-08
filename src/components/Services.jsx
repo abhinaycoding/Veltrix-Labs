@@ -1,5 +1,26 @@
 import { motion } from 'framer-motion'
+import { Cloud, Workflow, Layers, Code2, TrendingUp } from 'lucide-react'
 import { siteContent } from '../data/content'
+import ShopifyLogo from './ShopifyLogo'
+
+function ServiceMark({ iconKey }) {
+  switch (iconKey) {
+    case 'shopify':
+      return <ShopifyLogo className="w-5 h-5 shrink-0" />
+    case 'cloud':
+      return <Cloud className="w-5 h-5 shrink-0 text-[#0EA5E9]" strokeWidth={1.85} />
+    case 'automation':
+      return <Workflow className="w-5 h-5 shrink-0 text-[#D07332]" strokeWidth={1.85} />
+    case 'design':
+      return <Layers className="w-5 h-5 shrink-0 text-[#8B5CF6]" strokeWidth={1.85} />
+    case 'web':
+      return <Code2 className="w-5 h-5 shrink-0 text-[#111113]" strokeWidth={1.85} />
+    case 'cro':
+      return <TrendingUp className="w-5 h-5 shrink-0 text-[#16A34A]" strokeWidth={1.85} />
+    default:
+      return null
+  }
+}
 
 export default function Services() {
   const items = siteContent.services.items
@@ -23,7 +44,7 @@ export default function Services() {
           </div>
 
           <p className="text-sm sm:text-base text-[#5A5B60] max-w-sm leading-relaxed">
-            Thoughtful design and reliable engineering for teams that care about every detail.
+            Thoughtful design, cloud reliability, and Shopify engineering for teams that care about every detail.
           </p>
         </div>
 
@@ -48,8 +69,9 @@ export default function Services() {
                   </span>
 
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-normal tracking-[-0.025em] text-[#111113] mb-2.5 group-hover:text-[#C26324] transition-colors">
-                      {service.title}
+                    <h3 className="flex items-center gap-2.5 text-xl sm:text-2xl font-normal tracking-[-0.025em] text-[#111113] mb-2.5 group-hover:text-[#C26324] transition-colors">
+                      <ServiceMark iconKey={service.iconKey} />
+                      <span>{service.title}</span>
                     </h3>
                     <p className="text-sm text-[#5A5B60] leading-relaxed max-w-md">
                       {service.description}

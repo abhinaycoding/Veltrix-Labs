@@ -12,9 +12,15 @@ const NewsletterForm = () => {
     setStatus('submitting')
 
     try {
-      const response = await fetch('https://formspree.io/f/xlgpeplq', {
+      const email = e.target.email.value
+      const response = await fetch('https://formsubmit.co/ajax/abhinaycoding@gmail.com', {
         method: 'POST',
-        body: JSON.stringify({ email: e.target.email.value }),
+        body: JSON.stringify({
+          email,
+          _replyto: email,
+          _subject: 'New Subscriber — Rapun Build',
+          _captcha: 'false',
+        }),
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
@@ -84,20 +90,18 @@ export default function Footer() {
     >
       <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
         <div className="md:col-span-5 space-y-4">
-          <div className="flex items-center gap-2.5 text-lg font-medium tracking-tight text-white">
-            <span className="w-7 h-7 rounded-lg bg-white text-[#0B0B0D] flex items-center justify-center">
-              <BrandLogo className="w-4 h-4" />
-            </span>
+          <div className="flex items-center gap-3 text-lg font-medium tracking-tight text-white">
+            <BrandLogo className="w-8 h-8 shrink-0" />
             <span>{footer.brand}</span>
           </div>
           <p className="text-white/55 text-sm max-w-xs leading-relaxed">
-            Custom web design and software engineering, built from zero.
+            Custom Shopify websites and web engineering, built from zero in Nagpur.
           </p>
         </div>
 
         <div className="md:col-span-3 space-y-3">
           <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-white/40">
-            Studio
+            Location
           </div>
           <div className="text-sm text-white/75 space-y-1">
             <p>{footer.location.address1}</p>

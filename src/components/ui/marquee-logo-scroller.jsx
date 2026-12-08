@@ -64,22 +64,24 @@ const MarqueeLogoScroller = React.forwardRef(
               {[...logos, ...logos, ...logos, ...logos].map((logo, index) => (
                 <div
                   key={`${logo.alt}-${index}`}
-                  className="group relative h-24 w-48 shrink-0 flex items-center justify-center rounded-2xl bg-secondary/80 border border-black/[0.05] overflow-hidden px-4"
+                  className="group relative h-24 w-48 shrink-0 flex items-center justify-center rounded-2xl bg-secondary/80 border border-black/[0.06] overflow-hidden px-4"
                 >
-                  {/* Gradient background revealed on hover */}
+                  {/* Persistent brand gradient background */}
                   <div
                     style={{
                       '--from': logo.gradient.from,
                       '--via': logo.gradient.via,
                       '--to': logo.gradient.to,
                     }}
-                    className="absolute inset-0 scale-150 opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100 bg-gradient-to-br from-[var(--from)] via-[var(--via)] to-[var(--to)]"
+                    className="absolute inset-0 opacity-95 transition-transform duration-500 ease-out group-hover:opacity-100 group-hover:scale-105 bg-gradient-to-br from-[var(--from)] via-[var(--via)] to-[var(--to)]"
                   />
                   {/* Real Client Logo Image */}
                   <img
                     src={logo.src}
-                    alt={logo.alt}
-                    className="relative z-10 max-h-[68%] max-w-[88%] w-auto h-auto object-contain"
+                    alt={`${logo.alt} client logo`}
+                    loading="lazy"
+                    decoding="async"
+                    className="relative z-10 max-h-[68%] max-w-[88%] w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
               ))}

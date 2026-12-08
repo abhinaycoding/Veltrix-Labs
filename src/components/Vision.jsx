@@ -1,8 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { ArrowRight, Globe, Github, Linkedin } from 'lucide-react'
+import { ArrowRight, Globe, Github, Instagram, Cloud, Workflow, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { siteContent } from '../data/content'
+import ShopifyLogo from './ShopifyLogo'
 
 function DottedGlobeBackdrop() {
   const dots = []
@@ -155,31 +156,22 @@ export default function Vision() {
                   </span>
                   <div className="flex items-center gap-2.5">
                     <a
-                      href="https://x.com"
+                      href="https://www.instagram.com/rapun.build/"
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="X"
-                      className="w-9 h-9 rounded-full bg-copper-gradient text-white flex items-center justify-center text-xs font-semibold hover:scale-105 transition-transform"
+                      aria-label="Instagram"
+                      className="w-9 h-9 rounded-full bg-copper-gradient text-white flex items-center justify-center hover:scale-105 transition-transform"
                     >
-                      𝕏
+                      <Instagram className="w-4 h-4" />
                     </a>
                     <a
-                      href="https://github.com"
+                      href="https://github.com/abhinaycoding"
                       target="_blank"
                       rel="noreferrer"
                       aria-label="GitHub"
                       className="w-9 h-9 rounded-full bg-[#F2F3F5] border border-black/[0.07] text-[#5A5B60] hover:text-[#111113] flex items-center justify-center hover:scale-105 transition-all"
                     >
-                      <Github className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href="https://linkedin.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="LinkedIn"
-                      className="w-9 h-9 rounded-full bg-[#F2F3F5] border border-black/[0.07] text-[#5A5B60] hover:text-[#111113] flex items-center justify-center hover:scale-105 transition-all"
-                    >
-                      <Linkedin className="w-3.5 h-3.5" />
+                      <Github className="w-4 h-4" />
                     </a>
                   </div>
                 </div>
@@ -188,7 +180,7 @@ export default function Vision() {
                   to="/contact"
                   className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-black/15 text-xs font-medium text-[#111113] hover:bg-[#111113] hover:text-white transition-all duration-300 group"
                 >
-                  <span>About us</span>
+                  <span>Start a project</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -196,77 +188,58 @@ export default function Vision() {
           </motion.div>
         </div>
 
-        {/* 4-Pill Editorial Banner ("We" | "Create" | "→" | "Future") */}
-        <div className="mt-16 sm:mt-20 md:mt-24 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0 }}
-            whileHover={{ y: -3 }}
-            className="h-24 sm:h-32 md:h-40 lg:h-44 rounded-full bg-[#F5F5F7] border border-black/[0.04] flex items-center justify-center transition-colors hover:border-black/10"
-          >
-            <span className="text-xl sm:text-2xl md:text-3xl lg:text-[2.2rem] font-medium tracking-tight text-[#111113]">
-              We
-            </span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.06 }}
-            whileHover={{ y: -3 }}
-            className="h-24 sm:h-32 md:h-40 lg:h-44 rounded-full flex items-center justify-center"
-            style={{
-              background:
-                'linear-gradient(135deg, #D97A34 0%, #A34D1A 60%, #7C3710 100%)',
-            }}
-          >
-            <span className="text-xl sm:text-2xl md:text-3xl lg:text-[2.2rem] font-medium tracking-tight text-white">
-              Create
-            </span>
-          </motion.div>
-
-          <motion.a
-            href="#products"
-            aria-label="Explore our works"
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            whileHover={{ y: -3 }}
-            className="h-24 sm:h-32 md:h-40 lg:h-44 rounded-full bg-[#0A0A0C] text-white flex items-center justify-center hover:bg-[#19191D] transition-colors duration-300 group"
-          >
-            <svg
-              width="64"
-              height="28"
-              viewBox="0 0 64 28"
-              fill="none"
-              className="w-10 sm:w-12 md:w-14 transition-transform duration-300 group-hover:translate-x-2"
+        {/* Clean 4-Pillar Architectural Agency Strip */}
+        <div className="mt-16 sm:mt-20 md:mt-24 grid grid-cols-2 lg:grid-cols-4 border-t border-b border-black/10">
+          {[
+            {
+              num: '01',
+              title: 'Custom Shopify',
+              desc: 'Tailored themes & Liquid builds',
+              icon: <ShopifyLogo className="w-4 h-4 shrink-0" />,
+            },
+            {
+              num: '02',
+              title: 'Cloud Services',
+              desc: 'Scalable hosting & fast delivery',
+              icon: <Cloud className="w-4 h-4 shrink-0 text-[#0EA5E9]" strokeWidth={1.85} />,
+            },
+            {
+              num: '03',
+              title: 'Automation',
+              desc: 'Smart workflows & store sync',
+              icon: <Workflow className="w-4 h-4 shrink-0 text-[#D07332]" strokeWidth={1.85} />,
+            },
+            {
+              num: '04',
+              title: 'Full Ownership',
+              desc: 'Clean handoff, zero lock-in',
+              icon: <ShieldCheck className="w-4 h-4 shrink-0 text-[#16A34A]" strokeWidth={1.85} />,
+            },
+          ].map((pillar, idx) => (
+            <motion.div
+              key={pillar.num}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              className={`py-6 sm:py-8 px-4 sm:px-6 first:pl-0 border-black/10 ${
+                idx % 2 === 0 ? 'border-r lg:border-r' : 'lg:border-r'
+              } ${idx === 3 ? 'lg:border-r-0' : ''} ${
+                idx < 2 ? 'border-b lg:border-b-0' : ''
+              } group`}
             >
-              <path
-                d="M4 14H58M58 14L46 3M58 14L46 25"
-                stroke="white"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </motion.a>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.18 }}
-            whileHover={{ y: -3 }}
-            className="h-24 sm:h-32 md:h-40 lg:h-44 rounded-full bg-[#E3E5E8] flex items-center justify-center group transition-colors hover:bg-[#DCDFE3]"
-          >
-            <span className="text-xl sm:text-2xl md:text-3xl lg:text-[2.2rem] font-medium tracking-tight text-[#B8BBC2] group-hover:text-[#111113] transition-colors duration-300">
-              Future
-            </span>
-          </motion.div>
+              <span className="text-[11px] font-medium tabular-nums text-[#8A8B90] group-hover:text-[#C26324] transition-colors block mb-2">
+                {pillar.num}
+              </span>
+              <div className="flex items-center gap-2 text-base sm:text-lg font-medium tracking-tight text-[#111113] mb-1">
+                {pillar.icon}
+                <span>{pillar.title}</span>
+              </div>
+              <div className="text-xs text-[#6A6B70] leading-relaxed">
+                {pillar.desc}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

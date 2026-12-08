@@ -3,6 +3,7 @@ import Home from './pages/Home'
 import Contact from './pages/Contact'
 import Navbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
+import WhatsAppButton from './components/WhatsAppButton'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
+        <WhatsAppButton />
       </div>
     </Router>
   )

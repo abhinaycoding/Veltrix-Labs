@@ -1,75 +1,92 @@
-import React from 'react';
-import { siteContent } from '../data/content';
-
-const TestimonialCard = ({ testimonial }) => (
-    <div className="bg-gradient-to-b from-[#020204] to-[#191130] border border-white/10 rounded-2xl p-6 mb-4 hover:border-[#ADFF2F]/30 transition-all duration-300 group">
-        <div className="mb-5">
-            <svg width="21" height="15" viewBox="0 0 21 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#ADFF2F" strokeOpacity=".7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M7 13.056c.464 0 .91-.131 1.237-.364.329-.234.513-.55.513-.88v-3.73c0-.33-.184-.647-.513-.88C7.91 6.97 7.464 6.838 7 6.838c-.232 0-.455-.066-.619-.182-.164-.117-.256-.275-.256-.44v-.622c0-.33.184-.646.513-.879.328-.233.773-.364 1.237-.364.232 0 .455-.066.619-.182.164-.117.256-.275.256-.44V2.485c0-.165-.092-.323-.256-.44a1.1 1.1 0 0 0-.619-.181c-1.392 0-2.728.393-3.712 1.092-.985.7-1.538 1.649-1.538 2.638v6.218c0 .33.184.646.513.88.328.233.773.364 1.237.364zm9.83 0c.465 0 .91-.131 1.238-.364.328-.234.513-.55.513-.88v-3.73c0-.33-.184-.647-.513-.88-.328-.233-.773-.364-1.237-.364-.232 0-.455-.066-.619-.182-.164-.117-.256-.275-.256-.44v-.622c0-.33.184-.646.512-.879.329-.233.774-.364 1.238-.364.232 0 .454-.066.619-.182.164-.117.256-.275.256-.44V2.485c0-.165-.092-.323-.256-.44a1.1 1.1 0 0 0-.62-.181c-1.391 0-2.727.393-3.711 1.092-.985.7-1.538 1.649-1.538 2.638v6.218c0 .33.184.646.512.88.329.233.774.364 1.238.364z"/>
-                </g>
-            </svg>
-        </div>
-        <p className="text-sm text-white/60 mb-6 leading-relaxed font-medium group-hover:text-white/80 transition-colors">
-            {testimonial.content}
-        </p>
-        <div className="flex items-center gap-4">
-            <div className="size-10 rounded-full overflow-hidden border border-white/10 group-hover:border-[#ADFF2F]/40 transition-colors">
-                <img src={testimonial.avatar} alt={testimonial.name} className="w-full h-full object-cover" />
-            </div>
-            <div>
-                <p className="text-sm font-bold text-white tracking-tight">{testimonial.name}</p>
-                <p className="text-[10px] font-black uppercase tracking-[0.1em] text-white/30">{testimonial.role}</p>
-            </div>
-        </div>
-    </div>
-);
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { siteContent } from '../data/content'
 
 const Testimonials = () => {
-    const { testimonials } = siteContent;
+  const { testimonials } = siteContent
+  const items = testimonials.items || []
+  const [index, setIndex] = useState(0)
 
-    const columns = [
-        { start: 0, end: 3, className: "animate-scroll-up-1" },
-        { start: 3, end: 6, className: "hidden md:block animate-scroll-up-2" },
-        { start: 6, end: 9, className: "hidden lg:block animate-scroll-up-3" }
-    ];
+  if (items.length === 0) return null
+  const current = items[index]
 
-    return (
-        <section className="bg-black flex flex-col items-center justify-center py-32 px-6 font-['Geist'] overflow-hidden relative">
-            {/* Background Glows */}
-            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#ADFF2F]/5 rounded-full blur-[150px] pointer-events-none" />
-            <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#ADFF2F]/5 rounded-full blur-[120px] pointer-events-none" />
+  const prev = () => setIndex((i) => (i - 1 + items.length) % items.length)
+  const next = () => setIndex((i) => (i + 1) % items.length)
 
-            <div className="text-center mb-20 max-w-2xl relative z-10">
-                <span className="inline-block px-4 py-1.5 mb-6 text-[10px] font-black tracking-[0.3em] uppercase bg-white/5 border border-white/10 rounded-full text-[#ADFF2F]">
-                    {testimonials.title}
-                </span>
-                <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter leading-none uppercase">
-                    Our Partners <span className="text-metallic italic">Speak</span>
-                </h2>
-                <p className="text-white/30 text-sm md:text-base font-medium leading-relaxed">
-                    {testimonials.description}
-                </p>
+  return (
+    <section className="relative bg-white text-[#111113] py-24 md:py-32 px-6 md:px-10 border-t border-black/[0.06]">
+      <div className="max-w-[1280px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left Label & Controls */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-8">
+            <div>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2F3F5] border border-black/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5A5B60] mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#111113]" />
+                {testimonials.title}
+              </span>
+              <h2
+                className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] leading-[1.12] text-[#111113]"
+                dangerouslySetInnerHTML={{ __html: testimonials.headline }}
+              />
             </div>
 
-            <div className="relative w-full max-w-7xl overflow-hidden mt-10">
-                {/* Vertical Fade Masks */}
-                <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-black to-transparent z-20 pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black to-transparent z-20 pointer-events-none"></div>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={prev}
+                aria-label="Previous partner outcome"
+                className="w-10 h-10 rounded-full bg-[#F2F3F5] hover:bg-[#0B0B0D] text-[#111113] hover:text-white flex items-center justify-center transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <button
+                onClick={next}
+                aria-label="Next partner outcome"
+                className="w-10 h-10 rounded-full bg-[#F2F3F5] hover:bg-[#0B0B0D] text-[#111113] hover:text-white flex items-center justify-center transition-colors"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <span className="text-xs font-medium tabular-nums text-[#8A8B90] ml-2">
+                {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+              </span>
+            </div>
+          </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 h-[700px] overflow-hidden relative z-10">
-                    {columns.map((col, colIndex) => (
-                        <div key={colIndex} className={`${col.className} flex flex-col`}>
-                            {/* Double the items for seamless loop */}
-                            {[...testimonials.items.slice(col.start, col.end), ...testimonials.items.slice(col.start, col.end)].map((testimonial, index) => (
-                                <TestimonialCard key={`${testimonial.id}-${index}`} testimonial={testimonial} />
-                            ))}
-                        </div>
-                    ))}
+          {/* Right Pure Editorial Quote (no card box) */}
+          <div className="lg:col-span-8 border-t lg:border-t-0 lg:border-l border-black/10 pt-8 lg:pt-0 lg:pl-14">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3 }}
+                className="flex flex-col justify-between gap-10"
+              >
+                <blockquote className="text-2xl sm:text-3xl md:text-[2.15rem] font-normal tracking-[-0.025em] leading-[1.28] text-[#111113]">
+                  &ldquo;{current.content}&rdquo;
+                </blockquote>
+
+                <div className="flex items-center gap-4">
+                  <img
+                    src={current.avatar}
+                    alt={current.name}
+                    className="w-10 h-10 rounded-full object-cover grayscale"
+                  />
+                  <div>
+                    <div className="text-sm font-medium text-[#111113]">
+                      {current.name}
+                    </div>
+                    <div className="text-xs text-[#7A7B80]">{current.role}</div>
+                  </div>
                 </div>
-            </div>
-        </section>
-    );
-};
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-export default Testimonials;
+export default Testimonials

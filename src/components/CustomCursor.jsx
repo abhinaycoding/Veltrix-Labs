@@ -3,16 +3,15 @@ import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 export default function CustomCursor() {
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
+  const mouseX = useMotionValue(-100)
+  const mouseY = useMotionValue(-100)
   const [isHovering, setIsHovering] = useState(false)
 
-  // Much tighter springs for incredibly fast, responsive cursor movement
-  const springConfig = { damping: 25, stiffness: 400, mass: 0.5 }
+  const springConfig = { damping: 28, stiffness: 420, mass: 0.5 }
   const springX = useSpring(mouseX, springConfig)
   const springY = useSpring(mouseY, springConfig)
 
-  const innerSpringConfig = { damping: 20, stiffness: 600, mass: 0.2 }
+  const innerSpringConfig = { damping: 22, stiffness: 650, mass: 0.2 }
   const innerSpringX = useSpring(mouseX, innerSpringConfig)
   const innerSpringY = useSpring(mouseY, innerSpringConfig)
 
@@ -27,6 +26,7 @@ export default function CustomCursor() {
         e.target.tagName === 'A' ||
         e.target.tagName === 'BUTTON' ||
         e.target.closest('button') ||
+        e.target.closest('a') ||
         e.target.classList.contains('interactive')
       ) {
         setIsHovering(true)
@@ -46,7 +46,6 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Small Dot */}
       <motion.div
         style={{
           x: innerSpringX,
@@ -55,10 +54,9 @@ export default function CustomCursor() {
           translateY: '-50%',
           willChange: 'transform',
         }}
-        className="fixed top-0 left-0 w-1.5 h-1.5 bg-white rounded-full z-[9999] pointer-events-none opacity-80 shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+        className="fixed top-0 left-0 w-2 h-2 bg-[#C26324] rounded-full z-[9999] pointer-events-none"
       />
-      
-      {/* Large Reacting Ring */}
+
       <motion.div
         style={{
           x: springX,
@@ -68,12 +66,11 @@ export default function CustomCursor() {
           willChange: 'transform',
         }}
         animate={{
-          scale: isHovering ? 1.5 : 1,
-          opacity: isHovering ? 0.4 : 0.2,
-          borderWidth: isHovering ? '1px' : '1px',
+          scale: isHovering ? 1.6 : 1,
+          opacity: isHovering ? 0.8 : 0.35,
         }}
         transition={{ type: 'spring', ...springConfig }}
-        className="fixed top-0 left-0 w-8 h-8 border-white/40 rounded-full z-[9998] pointer-events-none"
+        className="fixed top-0 left-0 w-8 h-8 border border-[#111113]/50 mix-blend-difference rounded-full z-[9998] pointer-events-none"
       />
     </>
   )

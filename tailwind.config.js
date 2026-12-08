@@ -7,16 +7,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#000000",
-        foreground: "#ffffff",
+        background: "#FFFFFF",
+        foreground: "#111113",
+        secondary: "#F2F3F5",
+        "muted-foreground": "#6A6B70",
+        border: "rgba(17, 17, 19, 0.1)",
+        studio: {
+          canvas: "#E5E6E8",
+          surface: "#FFFFFF",
+          subtle: "#F2F3F5",
+          border: "#E2E3E6",
+          ink: "#111113",
+          muted: "#7A7B80",
+          soft: "#A1A2A8",
+        },
         accent: {
-          DEFAULT: "#ffffff",
-          glitch: "#ff0000",
+          DEFAULT: "#C26324",
+          copper: "#C26324",
+          amber: "#D97736",
+          dark: "#8B3E12",
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        heading: ["Space Grotesk", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        heading: ["Plus Jakarta Sans", "Inter", "sans-serif"],
       },
       animation: {
         'glitch-rgb': 'glitch-rgb 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite',

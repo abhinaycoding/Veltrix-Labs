@@ -1,249 +1,336 @@
-import { motion, AnimatePresence, useMotionValue, useMotionTemplate } from 'framer-motion'
-import { useState, useEffect, useRef } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import Magnetic from './Magnetic'
-import { X, ArrowUpRight } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import BrandLogo from './BrandLogo'
+import { X, ArrowUpRight, Menu } from 'lucide-react'
+
+const navLinks = [
+  { name: 'Home', path: '/', sectionId: null, num: '01' },
+  { name: 'About', path: '/#about', sectionId: 'about', num: '02' },
+  { name: 'Works', path: '/#products', sectionId: 'products', num: '03' },
+  { name: 'Services', path: '/#services', sectionId: 'services', num: '04' },
+  { name: 'Contact', path: '/contact', sectionId: null, num: '05' },
+]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(window.scrollY > 20)
-  const [theme, setTheme] = useState('dark')
-  const navRef = useRef(null)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+  const [theme, setTheme] = useState('light')
   const location = useLocation()
-  
-  const links = [
-    { name: 'Products', path: '/#products', num: '01' },
-    { name: 'About', path: '/#about', num: '02' },
-    { name: 'Contact', path: '/contact', num: '03' }
-  ]
+  const navigate = useNavigate()
 
+  // Lock body scroll when drawer is open
   useEffect(() => {
-    setIsOpen(false)
-  }, [location.pathname])
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
+    document.body.style.overflow = isOpen ? 'hidden' : ''
+    return () => {
       document.body.style.overflow = ''
     }
-    return () => { document.body.style.overflow = '' }
   }, [isOpen])
 
+  // Handle hash scrolling when arriving on '/' from another route
   useEffect(() => {
-    if (location.hash && location.pathname === '/') {
-      const element = document.getElementById(location.hash.substring(1));
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
+    if (location.pathname === '/' && location.hash) {
+      const targetId = location.hash.slice(1)
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }, 120)
+      return () => clearTimeout(timer)
     }
-  }, [location]);
+  }, [location.pathname, location.hash])
 
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-
+  // Track scroll depth, active section, and light/dark section theme
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
+      const y = window.scrollY
+      setIsScrolled(y > 24)
 
-    const handleMouseMove = (e) => {
-      if (!navRef.current) return
-      const rect = navRef.current.getBoundingClientRect()
-      mouseX.set(e.clientX - rect.left)
-      mouseY.set(e.clientY - rect.top)
-    }
+      if (location.pathname !== '/') return
 
-    const sections = document.querySelectorAll('[data-theme]')
-    
-    const observer = new IntersectionObserver((entries) => {
-      if (location.pathname === '/contact') {
-        setTheme('dark')
+      if (y < 200) {
+        setActiveSection('home')
         return
       }
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const sectionTheme = entry.target.getAttribute('data-theme')
-          if (sectionTheme) setTheme(sectionTheme)
+
+      const sectionIds = ['about', 'products', 'services']
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i])
+        if (el) {
+          const rect = el.getBoundingClientRect()
+          if (rect.top <= window.innerHeight * 0.4) {
+            setActiveSection(sectionIds[i])
+            return
+          }
         }
-      })
-    }, {
-      threshold: [0, 0.1, 0.5, 0.9, 1],
-      rootMargin: "-20% 0% -79% 0%"
-    })
+      }
+    }
 
-    sections.forEach((section) => observer.observe(section))
-    window.addEventListener('scroll', handleScroll)
-    window.addEventListener('mousemove', handleMouseMove)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
-    // Initial check for contact page theme
-    if (location.pathname === '/contact') setTheme('dark')
+    const themedEls = document.querySelectorAll('[data-theme]')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const sectionTheme = entry.target.getAttribute('data-theme')
+            if (sectionTheme) setTheme(sectionTheme)
+          }
+        })
+      },
+      {
+        threshold: [0.1, 0.4],
+        rootMargin: '-15% 0% -75% 0%',
+      }
+    )
+
+    themedEls.forEach((el) => observer.observe(el))
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('mousemove', handleMouseMove)
-      sections.forEach((section) => observer.unobserve(section))
+      themedEls.forEach((el) => observer.unobserve(el))
     }
-  }, [mouseX, mouseY, location.pathname])
+  }, [location.pathname])
 
-  const background = useMotionTemplate`radial-gradient(120px circle at ${mouseX}px ${mouseY}px, rgba(173, 255, 47, 0.15), transparent)`
+  const handleNavClick = (e, link) => {
+    setIsOpen(false)
+
+    if (link.path === '/') {
+      if (location.pathname === '/') {
+        e.preventDefault()
+        window.history.replaceState(null, '', '/')
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        setActiveSection('home')
+      }
+      return
+    }
+
+    if (link.sectionId) {
+      e.preventDefault()
+      if (location.pathname === '/') {
+        const el = document.getElementById(link.sectionId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          setActiveSection(link.sectionId)
+        }
+      } else {
+        navigate(`/#${link.sectionId}`)
+      }
+    }
+  }
+
+  const todayFormatted = new Date()
+    .toLocaleDateString('en-US', {
+      month: 'short',
+      day: '2-digit',
+      year: 'numeric',
+    })
+    .toUpperCase()
+
+  const isDarkSection = theme === 'dark' && isScrolled
+
+  const isLinkActive = (link) => {
+    if (location.pathname === '/contact') return link.path === '/contact'
+    if (link.path === '/') return location.pathname === '/' && activeSection === 'home'
+    if (link.sectionId) return location.pathname === '/' && activeSection === link.sectionId
+    return false
+  }
 
   return (
     <>
-      <motion.nav 
-        className="fixed top-0 left-0 w-full z-[100] px-6 md:px-10 py-4 sm:py-6 flex justify-center pointer-events-none"
-      >
-        <motion.div 
-          ref={navRef}
-          style={{ willChange: 'transform, max-width, padding, background-color' }}
-          animate={{ 
-            width: '100%',
-            maxWidth: isScrolled ? '640px' : '1280px',
-            padding: isScrolled ? '10px 20px' : '14px 28px',
-            backgroundColor: location.pathname === '/contact'
-              ? 'rgba(0,0,0,0.95)'
-              : (theme === 'light' 
-                ? (isScrolled ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.02)')
-                : (isScrolled ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.2)')),
-            borderRadius: isScrolled ? '100px' : '24px',
-            backdropFilter: 'blur(32px)',
+      <header className="fixed top-0 left-0 w-full z-[100] px-4 sm:px-6 md:px-10 py-3 sm:py-4 flex justify-center pointer-events-none">
+        <motion.div
+          animate={{
+            maxWidth: isScrolled ? '960px' : '1320px',
+            borderRadius: isScrolled ? '9999px' : '20px',
           }}
-          transition={{
-            type: "spring",
-            stiffness: 220,
-            damping: 30,
-            mass: 0.8
-          }}
-          className={`nav-glass flex items-center justify-between pointer-events-auto relative group/nav shadow-2xl border ${
-            theme === 'light' ? 'border-black/5' : 'border-white/5'
+          transition={{ type: 'spring', stiffness: 260, damping: 32 }}
+          className={`w-full pointer-events-auto flex items-center justify-between px-5 sm:px-7 py-3 transition-colors duration-300 border ${
+            isScrolled
+              ? isDarkSection
+                ? 'bg-[#111113]/85 backdrop-blur-xl border-white/10 text-white shadow-[0_12px_40px_rgba(0,0,0,0.35)]'
+                : 'bg-white/90 backdrop-blur-xl border-black/[0.08] text-[#111113] shadow-[0_12px_36px_rgba(17,17,19,0.08)]'
+              : 'bg-transparent border-transparent text-[#111113]'
           }`}
         >
-          {/* Radial Hover Glow Layer */}
-          <motion.div 
-            className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover/nav:opacity-100 transition-opacity duration-500 rounded-[inherit]"
-            style={{ background }}
-          />
-
-          {/* Logo */}
-          <Link to="/" className="flex items-center shrink-0 cursor-pointer relative z-10 transition-transform hover:scale-105 active:scale-95">
-             <span className={`text-xl font-black uppercase tracking-tighter ${
-                theme === 'light' ? 'text-black' : 'text-white'
-              }`}>
-                Rapun Build
-              </span>
+          {/* Left: Brand */}
+          <Link
+            to="/"
+            onClick={(e) => handleNavClick(e, navLinks[0])}
+            className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
+          >
+            <span
+              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
+                isDarkSection
+                  ? 'bg-white text-[#111113]'
+                  : 'bg-[#111113] text-white'
+              }`}
+            >
+              <BrandLogo className="w-4 h-4" />
+            </span>
+            <span className="text-base sm:text-lg font-bold tracking-tight">
+              Rapun Build
+            </span>
           </Link>
 
-          {/* Hamburger Toggle */}
-          <div className="flex items-center px-2 relative z-10">
-            <Magnetic strength={20}>
-              <button 
-                onClick={() => setIsOpen(!isOpen)}
-                aria-label="Toggle menu"
-                className={`flex flex-col items-center justify-center gap-[5px] rounded-full shadow-lg transition-all duration-300 hover:scale-[1.1] active:scale-[0.95] ${
-                   theme === 'light' ? 'bg-black text-white' : 'bg-[#ADFF2F] text-black'
-                } ${isScrolled ? 'w-10 h-10' : 'w-11 h-11'}`}
+          {/* Center: Clean Editorial Nav Links */}
+          <nav className="hidden md:flex items-center gap-7">
+            {navLinks.map((link) => {
+              const active = isLinkActive(link)
+
+              return (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  onClick={(e) => handleNavClick(e, link)}
+                  className={`relative text-[13px] font-medium transition-colors py-1 cursor-pointer ${
+                    isDarkSection
+                      ? active
+                        ? 'text-white'
+                        : 'text-white/60 hover:text-white'
+                      : active
+                      ? 'text-[#111113]'
+                      : 'text-[#6A6B70] hover:text-[#111113]'
+                  }`}
+                >
+                  {link.name}
+                  {active && (
+                    <span
+                      className={`absolute left-1/2 -translate-x-1/2 -bottom-1.5 w-1.5 h-1.5 rounded-full border ${
+                        isDarkSection
+                          ? 'border-[#D07332] bg-[#D07332]'
+                          : 'border-[#111113]'
+                      }`}
+                    />
+                  )}
+                </Link>
+              )
+            })}
+          </nav>
+
+          {/* Right: Date Readout + Menu Pill */}
+          <div className="flex items-center gap-4 shrink-0">
+            <div className="hidden lg:flex flex-col text-right leading-tight">
+              <span
+                className={`text-[9px] font-semibold uppercase tracking-[0.16em] ${
+                  isDarkSection ? 'text-white/40' : 'text-[#7A7B80]'
+                }`}
               >
-                <motion.span
-                  animate={isOpen ? { rotate: 45, y: 7, width: '60%' } : { rotate: 0, y: 0, width: '60%' }}
-                  className="h-[2px] bg-current rounded-full block"
-                  style={{ originX: 0.5 }}
-                />
-                <motion.span
-                  animate={isOpen ? { rotate: -45, y: -7, width: '60%' } : { rotate: 0, y: 0, width: '40%' }}
-                  className="h-[2px] bg-current rounded-full block"
-                  style={{ originX: 0.5 }}
-                />
-              </button>
-            </Magnetic>
+                Studio
+              </span>
+              <span
+                className={`text-[10px] font-semibold tracking-[0.06em] ${
+                  isDarkSection ? 'text-white/80' : 'text-[#111113]'
+                }`}
+              >
+                TODAY • {todayFormatted}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-label="Toggle menu"
+              className={`flex items-center gap-2 px-4 py-2 rounded-full border text-[11px] font-semibold uppercase tracking-[0.12em] transition-all duration-300 cursor-pointer ${
+                isDarkSection
+                  ? 'border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#111113]'
+                  : 'border-black/15 bg-white/75 text-[#111113] hover:bg-[#111113] hover:text-white'
+              }`}
+            >
+              <Menu className="w-3.5 h-3.5" />
+              <span>Menu</span>
+            </button>
           </div>
         </motion.div>
-      </motion.nav>
+      </header>
 
       {/* Right-Side Drawer Overlay */}
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Dark Backdrop */}
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-[190] bg-black/60 backdrop-blur-sm cursor-pointer"
+              className="fixed inset-0 z-[190] bg-black/40 backdrop-blur-sm cursor-pointer"
             />
 
-            {/* Drawer Panel */}
             <motion.div
               key="drawer"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 35 }}
-              className="fixed top-0 right-0 h-full w-full max-w-[320px] sm:max-w-sm z-[200] bg-[#0a0a0a] border-l border-white/5 flex flex-col overflow-hidden shadow-[-20px_0_60px_rgba(0,0,0,0.8)]"
+              className="fixed top-0 right-0 h-full w-full max-w-[360px] z-[200] bg-[#0B0B0D] text-white border-l border-white/10 flex flex-col overflow-hidden"
             >
-              {/* Inner glow */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#ADFF2F]/5 rounded-full blur-[100px] pointer-events-none" />
-
-              {/* Header */}
-              <div className="flex items-center justify-between px-8 pt-12 pb-8 border-b border-white/5">
+              <div className="flex items-center justify-between px-8 pt-10 pb-6 border-b border-white/10">
                 <div>
-                  <div className="font-serif italic text-xs tracking-[0.2em] text-[#ADFF2F] mb-1">Navigation</div>
-                  <div className="text-white font-black text-2xl tracking-tighter">Rapun Build</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D07332] mb-1">
+                    Navigation
+                  </div>
+                  <div className="text-white font-bold text-2xl tracking-tight">
+                    Rapun Build
+                  </div>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
-                  className="w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all shadow-xl"
+                  className="w-11 h-11 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Navigation Links */}
-              <nav className="flex-1 px-8 py-12 flex flex-col justify-start gap-4 overflow-y-auto custom-scrollbar">
-                {links.map((link, i) => (
+              <nav className="flex-1 px-8 py-10 flex flex-col justify-start gap-2 overflow-y-auto">
+                {navLinks.map((link, i) => (
                   <motion.div
                     key={link.name}
-                    initial={{ x: 30, opacity: 0 }}
+                    initial={{ x: 24, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.1 + (i * 0.08), type: 'spring', stiffness: 200, damping: 20 }}
+                    transition={{
+                      delay: 0.05 + i * 0.05,
+                      type: 'spring',
+                      stiffness: 220,
+                      damping: 22,
+                    }}
                   >
                     <Link
                       to={link.path}
-                      onClick={() => setIsOpen(false)}
-                      className="group flex items-center justify-between py-6 border-b border-white/5 hover:border-[#ADFF2F]/20 transition-all duration-300"
+                      onClick={(e) => handleNavClick(e, link)}
+                      className="group flex items-center justify-between py-5 border-b border-white/10 hover:border-[#D07332]/50 transition-all duration-300"
                     >
-                      <div className="flex items-center gap-6">
-                        <span className="text-[11px] text-[#ADFF2F]/40 font-bold tabular-nums tracking-widest group-hover:text-[#ADFF2F] transition-colors">{link.num}</span>
-                        <span className="text-3xl sm:text-4xl font-black uppercase tracking-tighter text-white group-hover:pl-2 transition-all duration-500">
+                      <div className="flex items-center gap-5">
+                        <span className="text-[11px] text-[#D07332] font-semibold tabular-nums tracking-widest">
+                          {link.num}
+                        </span>
+                        <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-white group-hover:translate-x-1.5 transition-transform duration-300">
                           {link.name}
                         </span>
                       </div>
-                      <ArrowUpRight className="w-5 h-5 text-white/5 group-hover:text-[#ADFF2F] -translate-x-2 group-hover:translate-x-0 opacity-0 group-hover:opacity-100 transition-all duration-300" />
+                      <ArrowUpRight className="w-5 h-5 text-white/20 group-hover:text-[#D07332] transition-colors duration-300" />
                     </Link>
                   </motion.div>
                 ))}
               </nav>
 
-              {/* Footer */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="px-8 py-10 border-t border-white/5 space-y-4 bg-black/40"
-              >
-                <div className="font-serif italic text-xs text-[#ADFF2F]/60 tracking-[0.1em]">Institutional Support</div>
+              <div className="px-8 py-8 border-t border-white/10 space-y-2 bg-black/40">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D07332]">
+                  Studio Inquiries
+                </div>
                 <a
                   href="mailto:hello@rapunbuild.com"
-                  className="text-white/60 hover:text-white transition-colors font-bold text-lg block tracking-tight"
+                  className="text-white/75 hover:text-white transition-colors font-medium text-base block tracking-tight"
                 >
                   hello@rapunbuild.com
                 </a>
-              </motion.div>
+              </div>
             </motion.div>
           </>
         )}

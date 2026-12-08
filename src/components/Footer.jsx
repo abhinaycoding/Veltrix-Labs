@@ -1,144 +1,145 @@
 import { siteContent } from '../data/content'
-import Magnetic from './Magnetic'
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import BrandLogo from './BrandLogo'
 
 const NewsletterForm = () => {
-  const [status, setStatus] = useState('idle') // idle, submitting, success
+  const [status, setStatus] = useState('idle')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('submitting')
-    
+
     try {
       const response = await fetch('https://formspree.io/f/xlgpeplq', {
         method: 'POST',
         body: JSON.stringify({ email: e.target.email.value }),
-        headers: { 
-          'Accept': 'application/json',
-          'Content-Type': 'application/json'
-        }
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
       })
       if (response.ok) setStatus('success')
-      else {
-        const err = await response.json();
-        console.error('Newsletter Error:', err);
-        setStatus('idle')
-      }
-    } catch (error) {
-      console.error('Newsletter Fetch Error:', error);
+      else setStatus('idle')
+    } catch {
       setStatus('idle')
     }
   }
 
   return (
-    <div className="relative w-full max-w-md">
-      <AnimatePresence mode="wait">
-        {status === 'success' ? (
-          <motion.div
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-[#ADFF2F] text-[10px] font-black uppercase tracking-[0.2em] py-3 h-[46px] flex items-center"
+    <div className="w-full max-w-sm">
+      {status === 'success' ? (
+        <div className="text-[#D07332] text-xs font-medium tracking-wide py-3">
+          Subscribed. Thank you.
+        </div>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          className="flex w-full bg-white/[0.04] border border-white/15 focus-within:border-[#D07332] rounded-full p-1 transition-colors h-[46px]"
+        >
+          <input
+            name="email"
+            type="email"
+            placeholder="Enter your email"
+            className="bg-transparent text-white px-4 outline-none w-full text-xs sm:text-sm placeholder:text-white/35"
+            required
+            disabled={status === 'submitting'}
+          />
+          <button
+            type="submit"
+            disabled={status === 'submitting'}
+            className="bg-white text-[#0B0B0D] font-medium text-xs px-4 rounded-full hover:bg-[#D07332] hover:text-white transition-colors disabled:opacity-50 shrink-0 flex items-center gap-1.5"
           >
-            Transmission Secured.
-          </motion.div>
-        ) : (
-          <motion.form 
-            onSubmit={handleSubmit}
-            className="flex w-full bg-transparent border border-white/20 focus-within:border-white transition-colors h-[46px]"
-            exit={{ opacity: 0, x: -10 }}
-          >
-             <input 
-               name="email"
-               type="email" 
-               placeholder="Enter your email" 
-               className="bg-transparent text-white px-4 py-3 outline-none w-full text-sm font-light placeholder:text-white/30"
-               required
-               disabled={status === 'submitting'}
-             />
-             <button 
-               type="submit" 
-               disabled={status === 'submitting'}
-               className="bg-white text-black font-black text-[10px] uppercase tracking-widest px-6 py-3 hover:bg-[#ADFF2F] transition-colors disabled:opacity-50 min-w-[100px] flex items-center justify-center"
-             >
-               {status === 'submitting' ? (
-                 <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
-               ) : "Submit"}
-             </button>
-          </motion.form>
-        )}
-      </AnimatePresence>
+            <span>{status === 'submitting' ? '...' : 'Join'}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </form>
+      )}
     </div>
   )
 }
 
 export default function Footer() {
   const { footer } = siteContent
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  const handleFooterLink = (e, href) => {
+    if (href.startsWith('/#')) {
+      e.preventDefault()
+      const id = href.slice(2)
+      if (location.pathname === '/') {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      } else {
+        navigate(href)
+      }
+    }
+  }
 
   return (
-    <footer className="text-white pt-24 pb-12 px-6 md:px-12 border-t border-white/10 relative z-10 w-full overflow-hidden">
-      {/* Dynamic Background Pattern */}
-      <div className="absolute inset-0 pattern-footer -z-20" />
-      <div className="absolute inset-0 bg-black/85 backdrop-blur-[2px] -z-10" />
-      
-      {/* Massive Brand Name - "Vooma" style */}
-       <div className="w-full flex justify-center mb-16 md:mb-24">
-         <Magnetic strength={10}>
-           <h1 className="text-[15vw] leading-none font-black tracking-tighter text-white uppercase w-full max-w-[1400px] text-center">
-             {footer.brand}
-           </h1>
-         </Magnetic>
-       </div>
-
-      {/* Grid Layout for details */}
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-        
-        {/* Left Col - Tagline / Info */}
-        <div className="flex flex-col space-y-4">
-          <p className="text-white/70 text-sm md:text-lg font-light max-w-xs">
-            Architecting the infrastructure of tomorrow. Built for speed, scaled for the future.
+    <footer
+      data-theme="dark"
+      className="bg-[#0B0B0D] text-white pt-20 pb-0 px-6 md:px-10 border-t border-white/10 relative z-10 w-full overflow-hidden"
+    >
+      <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        <div className="md:col-span-5 space-y-4">
+          <div className="flex items-center gap-2.5 text-lg font-medium tracking-tight text-white">
+            <span className="w-7 h-7 rounded-lg bg-white text-[#0B0B0D] flex items-center justify-center">
+              <BrandLogo className="w-4 h-4" />
+            </span>
+            <span>{footer.brand}</span>
+          </div>
+          <p className="text-white/55 text-sm max-w-xs leading-relaxed">
+            Custom web design and software engineering, built from zero.
           </p>
         </div>
 
-        {/* Middle Col - Contact */}
-        <div className="flex flex-col space-y-6">
-          <h4 className="text-[10px] font-black tracking-[0.2em] uppercase text-white/50">
-            Contact Us
-          </h4>
-          <div className="text-sm md:text-base text-white/80 space-y-1">
+        <div className="md:col-span-3 space-y-3">
+          <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-white/40">
+            Studio
+          </div>
+          <div className="text-sm text-white/75 space-y-1">
             <p>{footer.location.address1}</p>
             <p>{footer.location.address2}</p>
           </div>
-           <Magnetic strength={20}>
-             <a href={`mailto:${footer.location.email}`} className="text-sm md:text-base text-[#ADFF2F] hover:text-white transition-colors block">
-               {footer.location.email}
-             </a>
-           </Magnetic>
+          <a
+            href={`mailto:${footer.location.email}`}
+            className="text-sm font-medium text-[#D07332] hover:text-white transition-colors inline-block pt-1"
+          >
+            {footer.location.email}
+          </a>
         </div>
 
-        {/* Right Col - Newsletter / Form */}
-        <div className="flex flex-col space-y-6">
-          <h4 className="text-[10px] font-black tracking-[0.2em] uppercase text-white/50">
-            Stay up to date
-          </h4>
+        <div className="md:col-span-4 space-y-3">
+          <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-white/40">
+            Stay Updated
+          </div>
           <NewsletterForm />
         </div>
-        
       </div>
 
-      {/* Bottom Bar */}
-      <div className="max-w-[1400px] mx-auto mt-24 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-[10px] text-white/40 uppercase tracking-widest gap-4">
-         <p>© {new Date().getFullYear()} {footer.brand} LABS</p>
-         
-         <div className="flex space-x-8">
-             {footer.links.map(link => (
-               <Magnetic key={link} strength={15}>
-                 <a href={`#${link.toLowerCase()}`} className="hover:text-white transition-colors px-2">
-                    {link}
-                 </a>
-               </Magnetic>
-             ))}
-         </div>
+      {/* Bottom Watermark + Legal */}
+      <div className="max-w-[1280px] mx-auto pt-10 flex flex-col md:flex-row justify-between items-center text-[11px] text-white/40 gap-4">
+        <p>© {new Date().getFullYear()} {footer.brand} Labs.</p>
+        <div className="flex flex-wrap justify-center gap-6">
+          {footer.links.map((link) => (
+            <Link
+              key={link.label}
+              to={link.href}
+              onClick={(e) => handleFooterLink(e, link.href)}
+              className="hover:text-white transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="w-full flex justify-center mt-10 overflow-hidden pointer-events-none select-none">
+        <span className="text-[14vw] leading-[0.8] font-extrabold tracking-[-0.045em] uppercase bg-gradient-to-b from-white/[0.14] via-white/[0.05] to-transparent bg-clip-text text-transparent whitespace-nowrap">
+          {footer.brand}
+        </span>
       </div>
     </footer>
   )

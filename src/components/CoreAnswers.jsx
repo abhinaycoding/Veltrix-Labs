@@ -1,60 +1,41 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { motion } from 'framer-motion'
 import { siteContent } from '../data/content'
 
 export default function CoreAnswers() {
-  const containerRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  })
-
-  // A subtle parallax effect for the background text
-  const yBg = useTransform(scrollYProgress, [0, 1], [100, -100])
-
   return (
-    <section 
-      ref={containerRef}
-      className="relative z-10 w-full bg-black py-20 px-6 md:px-12 overflow-hidden border-t border-white/5"
-    >
-      {/* Huge Background Text */}
-      <motion.div 
-        style={{ y: yBg }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[15vw] font-black text-white/[0.02] tracking-tighter whitespace-nowrap pointer-events-none select-none z-0"
-      >
-        THE ESSENTIALS
-      </motion.div>
+    <section className="relative z-10 w-full bg-white text-[#111113] py-20 md:py-24 px-6 md:px-10 border-t border-black/[0.06]">
+      <div className="max-w-[1280px] mx-auto">
+        <div className="flex items-center justify-between mb-12">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2F3F5] border border-black/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5A5B60]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#111113]" />
+            {siteContent.coreAnswers.title}
+          </span>
+          <span className="text-xs text-[#8A8B90] hidden sm:inline">01 — 03</span>
+        </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-black/10 divide-y md:divide-y-0 md:divide-x divide-black/10">
           {siteContent.coreAnswers.items.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col group relative"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.55, delay: index * 0.08 }}
+              className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between group"
             >
-              {/* Question Number */}
-              <div className="text-[10px] font-mono text-white/30 mb-6 tracking-[0.2em] flex items-center space-x-4">
-                <span className="w-8 h-[1px] bg-white/10 group-hover:bg-[#ADFF2F]/50 transition-colors duration-500" />
-                <span>0{index + 1}</span>
+              <div>
+                <div className="text-xs font-medium text-[#8A8B90] mb-6 tabular-nums">
+                  0{index + 1}
+                </div>
+                <h3 className="text-xl md:text-2xl font-normal text-[#111113] tracking-[-0.025em] leading-snug mb-4">
+                  {item.question}
+                </h3>
               </div>
-              
-              {/* The Question */}
-              <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-6">
-                {item.question}
-              </h3>
-              
-              {/* The Answer */}
-              <p 
-                className="text-white/60 text-lg md:text-xl font-light leading-relaxed tracking-wide"
+
+              <p
+                className="text-[#6A6B70] text-sm leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: item.answer }}
               />
-              
-              {/* Decorative line */}
-              <div className="absolute -left-6 top-0 w-[1px] h-0 bg-gradient-to-b from-[#ADFF2F]/0 via-[#ADFF2F]/50 to-[#ADFF2F]/0 group-hover:h-full transition-all duration-700 ease-in-out hidden md:block" />
             </motion.div>
           ))}
         </div>

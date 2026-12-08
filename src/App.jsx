@@ -7,7 +7,7 @@ import ScrollToTop from './components/ScrollToTop'
 function App() {
   return (
     <Router>
-      <div className="bg-black min-h-screen">
+      <div className="bg-[#F7F7F8] text-[#111113] min-h-screen">
         <ScrollToTop />
         <Navbar />
         <Routes>
